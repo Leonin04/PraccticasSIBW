@@ -16,20 +16,50 @@ let comentarios = JSON.parse(dcomentarios);
 let dlocalidades = menu.getAttribute('data-localidades');
 const localidades = JSON.parse(dlocalidades);
 
+const esModerador = menu.getAttribute('data-es-moderador') === '1';
+
 let comentariosEscritos = 0;
 
 let formAbierto = false;
 
 //Función para añadir un comentario a la seccion de comentarios.
 function addComentario(comentario) {
-    nuevoArticulo = document.createElement('article');
+    const nuevoArticulo = document.createElement('article');
     nuevoArticulo.classList.add('comentario');
+    nuevoArticulo.dataset.id = comentario.id;
+
+    const editadoTag = comentario.editado && comentario.editado != 0
+        ? '<em class="editado_comentario"> (editado por el moderador)</em>'
+        : '';
+
+    const botonesModeracion = esModerador ? `
+        <div class="acciones_comentario">
+            <a href="editar_comentario.php?id=${comentario.id}" class="btn_mod btn_mod_editar">✏</a>
+            <button class="btn_mod btn_mod_borrar" data-id="${comentario.id}">✕</button>
+        </div>
+    ` : '';
 
     nuevoArticulo.innerHTML = `
         <strong>${comentario.nombre}</strong>
         <p class="fecha">${comentario.fecha}</p>
-        <p>${comentario.texto}</p>
+        <p>${comentario.texto}${editadoTag}</p>
+        ${botonesModeracion}
     `;
+
+    if (esModerador) {
+        nuevoArticulo.querySelector('.btn_mod_borrar').addEventListener('click', () => {
+            if (!confirm('¿Borrar este comentario?')) return;
+            const formData = new FormData();
+            formData.append('id', comentario.id);
+            fetch('delete_comentario.php', { method: 'POST', body: formData })
+                .then(r => r.json())
+                .then(data => {
+                    if (data.success) nuevoArticulo.remove();
+                    else alert('Error al borrar: ' + data.error);
+                });
+        });
+    }
+
     seccion.appendChild(nuevoArticulo);
 }
 
@@ -109,10 +139,12 @@ formulario.addEventListener('submit', (e) => {
             if (data.success) {
                 // Si todo ha ido bien, añadimos el comentario al array y recargamos
                 let nuevoComentario = {
+                    id: data.id,
                     nombre: autor,
-                    fecha: data.fecha, // La fecha devuelta por la base de datos
+                    fecha: data.fecha,
                     email: email,
-                    texto: contenido
+                    texto: contenido,
+                    editado: 0
                 };
                 comentarios.push(nuevoComentario);
                 cargarComentarios();

@@ -64,6 +64,12 @@ a:hover {
     line-height: 1.2;
 }
 
+.header_derecha {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+}
+
 .contenido {
     margin-inline: 1%;
     /* Para separar cada tarjeta de noticia */
@@ -143,6 +149,11 @@ aside {
     background: white;
     border-radius: 10px;
     text-align: center;
+    display: block;
+    color: black;
+    border: none;
+    cursor: pointer;
+    font-size: 0.9em;
 }
 
 footer {

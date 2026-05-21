@@ -1,0 +1,72 @@
+{% extends 'padre.twig' %}
+
+{% block css %}
+    <link rel="stylesheet" href="./assets/css/style_admin.css">
+{% endblock %}
+
+{% block contenido %}
+    <div class="admin_wrapper">
+        <h2>Gestión de usuarios</h2>
+
+        {% if error %}
+            <p class="error_admin">{{ error }}</p>
+        {% endif %}
+
+        <table class="tabla_admin">
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Usuario</th>
+                    <th>Email</th>
+                    <th>Rol actual</th>
+                    <th>Cambiar rol</th>
+                    <th>Eliminar</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for u in usuarios %}
+                    <tr>
+                        <td>{{ u.nombre }}</td>
+                        <td>{{ u.usuario }}</td>
+                        <td>{{ u.email }}</td>
+                        <td>
+                            {% if u.tipo == 1 %}Registrado
+                            {% elseif u.tipo == 2 %}Moderador
+                            {% elseif u.tipo == 3 %}Gestor
+                            {% elseif u.tipo == 4 %}Superusuario
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if u.id != sesion_usuario.id %}
+                                <form method="POST" class="form_inline">
+                                    <input type="hidden" name="accion" value="cambiar_tipo">
+                                    <input type="hidden" name="id" value="{{ u.id }}">
+                                    <select name="tipo" class="select_rol">
+                                        <option value="1" {% if u.tipo == 1 %}selected{% endif %}>Registrado</option>
+                                        <option value="2" {% if u.tipo == 2 %}selected{% endif %}>Moderador</option>
+                                        <option value="3" {% if u.tipo == 3 %}selected{% endif %}>Gestor</option>
+                                        <option value="4" {% if u.tipo == 4 %}selected{% endif %}>Superusuario</option>
+                                    </select>
+                                    <button type="submit" class="btn_accion btn_editar">Aplicar</button>
+                                </form>
+                            {% else %}
+                                <em class="texto_gris">(tú)</em>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if u.id != sesion_usuario.id %}
+                                <form method="POST" onsubmit="return confirm('¿Eliminar al usuario {{ u.usuario }}?');">
+                                    <input type="hidden" name="accion" value="eliminar">
+                                    <input type="hidden" name="id" value="{{ u.id }}">
+                                    <button type="submit" class="btn_accion btn_eliminar_small">Eliminar</button>
+                                </form>
+                            {% else %}
+                                <em class="texto_gris">—</em>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

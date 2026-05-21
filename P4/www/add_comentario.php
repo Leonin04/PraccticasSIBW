@@ -22,10 +22,10 @@ if ($id_noticia <= 0 || empty($nombre) || empty($email) || empty($texto)) {
 
 try {
     $comentarioModel = new ComentarioModel($pdo);
-    $fecha = $comentarioModel->insert($id_noticia, $nombre, $email, $texto);
+    $resultado = $comentarioModel->insert($id_noticia, $nombre, $email, $texto);
     $pdo = null;
 
-    echo json_encode(['success' => true, 'fecha' => $fecha]);
+    echo json_encode(['success' => true, 'id' => $resultado['id'], 'fecha' => $resultado['fecha']]);
 } catch (PDOException $e) {
     echo json_encode(['success' => false, 'error' => 'Error en la base de datos: ' . $e->getMessage()]);
 }

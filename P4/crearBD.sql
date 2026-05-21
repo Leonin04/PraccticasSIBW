@@ -39,10 +39,27 @@ CREATE TABLE comentarios (
     email VARCHAR(100) NOT NULL,
     texto TEXT NOT NULL,
     fecha DATETIME DEFAULT CURRENT_TIMESTAMP,
+    editado BOOLEAN NOT NULL DEFAULT FALSE,
     FOREIGN KEY (id_noticia) REFERENCES noticias(id) ON DELETE CASCADE
 );
 
--- 6. Tabla de Usuarios
+-- 6. Tabla de Hashtags
+CREATE TABLE hashtags (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    UNIQUE KEY nombre_unico (nombre)
+);
+
+-- 7. Tabla intermedia Noticia-Hashtag (N:M)
+CREATE TABLE noticia_hashtag (
+    id_noticia INT NOT NULL,
+    id_hashtag INT NOT NULL,
+    PRIMARY KEY (id_noticia, id_hashtag),
+    FOREIGN KEY (id_noticia) REFERENCES noticias(id) ON DELETE CASCADE,
+    FOREIGN KEY (id_hashtag) REFERENCES hashtags(id) ON DELETE CASCADE
+);
+
+-- 8. Tabla de Usuarios
 CREATE TABLE `usuarios` (
   `id` INT NOT NULL AUTO_INCREMENT,
   `nombre` VARCHAR(100) NOT NULL,
@@ -101,6 +118,25 @@ INSERT INTO imagenes (id_noticia, ruta_archivo, descripcion_alt, es_portada) VAL
 
 -- 4. Insertar Comentarios
 INSERT INTO comentarios (id_noticia, nombre, email, texto) VALUES 
-(1, 'María López', 'mlopez@correo.es', '¡Qué bien que cuiden nuestra Iglesia de Santa Ana! Hacía falta.'),
-(2, 'Pedro G.', 'pedrito@molvizar.com', 'Hacía años que no veía la Plaza de la Constitución tan llena.'),
-(3, 'Vecino Indignado', 'vecino@gmail.com', 'Esperemos que arreglen pronto lo de la Calle Real, que es la vía principal.');
+(1, 'María López', 'mlopez@correo.es', '¡Qué bien que cuiden nuestra Iglesia de Santa Ana! Hacía falta.'), -- Moder1234
+(2, 'Pedro G.', 'pedrito@molvizar.com', 'Hacía años que no veía la Plaza de la Constitución tan llena.'), -- Moder1234
+(3, 'Vecino Indignado', 'vecino@gmail.com', 'Esperemos que arreglen pronto lo de la Calle Real, que es la vía principal.'); -- Super1234
+
+-- 5. Insertar Hashtags y relaciones
+INSERT INTO hashtags (nombre) VALUES
+('restauracion'), ('patrimonio'), ('cultura'),
+('fiestas'), ('evento'),
+('obras'), ('deporte'),
+('medioambiente'), ('social');
+
+INSERT INTO noticia_hashtag (id_noticia, id_hashtag) VALUES
+(1, 1), (1, 2), (1, 3),
+(2, 4), (2, 5),
+(6, 6), (6, 7),
+(5, 8), (8, 9);
+
+-- 6. Insertar usuarios de prueba (contraseñas: moderador1/moderador2 → Moder1234 | superusuario → Super1234)
+INSERT INTO usuarios (nombre, usuario, email, contrasena, tipo) VALUES
+('Ana Moderadora', 'moderador', 'ana@molvizar.es', '$2y$10$NOSJpDWXgrs/Xuvj6dDfSeqT73hnh/JWWvIh4JSnJ2Ffl4zwBolVu', 2),
+('Luis Gestor', 'gestor', 'luis@molvizar.es', '$2y$10$NOSJpDWXgrs/Xuvj6dDfSeqT73hnh/JWWvIh4JSnJ2Ffl4zwBolVu', 3),
+('Superusuario', 'superusuario', 'super@molvizar.es', '$2y$10$Ri28ltWGESZRcxpIawW4ne/aFQ7Ow//YDEhWQy9J/pKDCvaOdIdpy', 4);

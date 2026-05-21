@@ -1,0 +1,87 @@
+{% extends 'padre.twig' %}
+
+{% block css %}
+    <link rel="stylesheet" href="./assets/css/style_admin.css">
+{% endblock %}
+
+{% block contenido %}
+    <div class="admin_wrapper">
+        <h2>Editar noticia</h2>
+
+        {% if error %}
+            <p class="error_admin">{{ error }}</p>
+        {% endif %}
+
+        <form method="POST" enctype="multipart/form-data" class="form_noticia">
+            <input type="hidden" name="accion" value="guardar">
+
+            <label>Título:</label>
+            <input type="text" name="titulo" value="{{ noticia.titulo }}" required>
+
+            <label>Fecha:</label>
+            <input type="date" name="fecha" value="{{ noticia.fecha }}" required>
+
+            <label>Tipo:</label>
+            <input type="text" name="tipo" value="{{ noticia.tipo }}">
+
+            <label>Concejalía:</label>
+            <input type="text" name="concejalia" value="{{ noticia.concejalia }}">
+
+            <label>Personas:</label>
+            <input type="text" name="personas" value="{{ noticia.personas }}">
+
+            <label>Lugar:</label>
+            <input type="text" name="lugar" list="lista_lugares"
+                   value="{{ noticia.nombre_lugar }}"
+                   placeholder="Escribe o elige un lugar...">
+            <datalist id="lista_lugares">
+                {% for lugar in lugares %}
+                    <option value="{{ lugar }}">
+                {% endfor %}
+            </datalist>
+
+            <label>Descripción:</label>
+            <textarea name="descripcion" rows="8" required>{{ noticia.descripcion }}</textarea>
+
+            <label>Hashtags (separados por coma):</label>
+            <input type="text" name="hashtags" value="{{ hashtags_str }}" placeholder="restauracion, cultura, obra">
+
+            <label>Añadir nueva imagen:</label>
+            <input type="file" name="imagen" accept="image/*">
+
+            <label>Texto alternativo de la nueva imagen:</label>
+            <input type="text" name="imagen_alt">
+
+            <button type="submit">Guardar cambios</button>
+        </form>
+
+        {# --- Gestión de imágenes actuales --- #}
+        {% if imagenes %}
+            <h3>Imágenes actuales</h3>
+            <div class="grid_imagenes">
+                {% for img in imagenes %}
+                    <div class="tarjeta_imagen {% if img.es_portada %}es_portada{% endif %}">
+                        <img src="{{ img.ruta_archivo }}" alt="{{ img.descripcion_alt }}">
+                        <p>{{ img.descripcion_alt }}</p>
+                        {% if img.es_portada %}
+                            <span class="badge_portada">Portada</span>
+                        {% else %}
+                            <form method="POST">
+                                <input type="hidden" name="accion" value="portada">
+                                <input type="hidden" name="id_imagen" value="{{ img.id }}">
+                                <button type="submit" class="btn_accion btn_editar">Hacer portada</button>
+                            </form>
+                        {% endif %}
+                        <form method="POST" action="delete_imagen.php" onsubmit="return confirm('¿Borrar esta imagen?');">
+                            <input type="hidden" name="id_imagen" value="{{ img.id }}">
+                            <input type="hidden" name="id_noticia" value="{{ noticia.id }}">
+                            <button type="submit" class="btn_accion btn_eliminar_small">Borrar</button>
+                        </form>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <p><a href="gestionar_noticias.php" class="volver">← Volver al listado</a></p>
+    </div>
+{% endblock %}

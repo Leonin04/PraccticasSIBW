@@ -1,0 +1,57 @@
+{% extends 'padre.twig' %}
+
+{% block css %}
+    <link rel="stylesheet" href="./assets/css/style_admin.css">
+{% endblock %}
+
+{% block contenido %}
+    <div class="admin_wrapper">
+        <h2>Nueva noticia</h2>
+
+        {% if error %}
+            <p class="error_admin">{{ error }}</p>
+        {% endif %}
+
+        <form method="POST" enctype="multipart/form-data" class="form_noticia">
+
+            <label>Título:</label>
+            <input type="text" name="titulo" required>
+
+            <label>Fecha:</label>
+            <input type="date" name="fecha" required>
+
+            <label>Tipo:</label>
+            <input type="text" name="tipo" placeholder="Obra, Evento, Urgente...">
+
+            <label>Concejalía:</label>
+            <input type="text" name="concejalia">
+
+            <label>Personas:</label>
+            <input type="text" name="personas">
+
+            <label>Lugar:</label>
+            <input type="text" name="lugar" list="lista_lugares" placeholder="Escribe o elige un lugar...">
+            <datalist id="lista_lugares">
+                {% for lugar in lugares %}
+                    <option value="{{ lugar }}">
+                {% endfor %}
+            </datalist>
+
+            <label>Descripción:</label>
+            <textarea name="descripcion" rows="8" required></textarea>
+
+            <label>Hashtags (separados por coma):</label>
+            <input type="text" name="hashtags" placeholder="restauracion, cultura, obra">
+
+            <label>Imagen de portada:</label>
+            <input type="file" name="imagen" accept="image/*">
+
+            <label>Texto alternativo de la imagen:</label>
+            <input type="text" name="imagen_alt">
+
+            <button type="submit">Crear noticia</button>
+        </form>
+
+        <p><a href="gestionar_noticias.php" class="volver">← Volver al listado</a></p>
+    </div>
+{% endblock %}

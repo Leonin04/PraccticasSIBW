@@ -61,6 +61,12 @@ a:hover {
     list-style-type: none;
 }
 
+.header_derecha {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+}
+
 .contenido_noticia {
     margin-inline: 1%;
     /* Para separar cada tarjeta de noticia */
@@ -328,6 +334,73 @@ aside {
     background: white;
     border-radius: 10px;
     text-align: center;
+    display: block;
+    color: black;
+    border: none;
+    cursor: pointer;
+    font-size: 0.9em;
+}
+
+.acciones_comentario {
+    display: flex;
+    gap: 4px;
+    justify-content: flex-end;
+    margin-top: 4px;
+}
+
+.btn_mod {
+    border: none;
+    border-radius: 4px;
+    padding: 2px 7px;
+    font-size: 0.8em;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    line-height: 1.5;
+}
+
+.btn_mod_editar {
+    background-color: #d4edda;
+    color: #2d6a3f;
+}
+
+.btn_mod_editar:hover {
+    background-color: #a8d5b5;
+    color: #1a4028;
+}
+
+.btn_mod_borrar {
+    background-color: #fdecea;
+    color: #c0392b;
+}
+
+.btn_mod_borrar:hover {
+    background-color: #f5b7b1;
+}
+
+.editado_comentario {
+    color: #999;
+    font-size: 0.8em;
+}
+
+.iconos_gestor {
+    display: flex;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.icono_gestor {
+    background-color: #86C754;
+    color: white;
+    padding: 3px 10px;
+    border-radius: 5px;
+    font-size: 0.9em;
+    text-decoration: none;
+}
+
+.icono_gestor:hover {
+    background-color: #6aaa3e;
+    color: white;
 }
 
 footer {
@@ -362,4 +435,19 @@ footer {
 
 .copyright p {
     font-size: small;
+}
+
+.hashtags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+}
+
+.hashtag {
+    background-color: #86C754;
+    color: white;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 0.85em;
 }

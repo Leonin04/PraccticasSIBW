@@ -13,15 +13,28 @@
                 <h2 class="titulo_noticia">
                     {{ noticia.titulo }}
                 </h2>
+                {% if sesion_usuario and (sesion_usuario.tipo == 3 or sesion_usuario.tipo == 4) %}
+                    <div class="iconos_gestor">
+                        <a href="editar_noticia.php?id={{ noticia.id }}" class="icono_gestor" title="Editar noticia">✏</a>
+                        <a href="crear_noticia.php" class="icono_gestor" title="Nueva noticia">＋</a>
+                    </div>
+                {% endif %}
             </div>
 
             {% include 'redes.twig' %}
 
 
             <div class="datos_noticia">
-                <p> 
+                <p>
                     Publicada el {{ noticia.fecha | date('d/m/Y') }} por {{ noticia.personas }} | {{ noticia.concejalia }} | {{ noticia.nombre_lugar }}
                 </p>
+                {% if hashtags %}
+                    <div class="hashtags">
+                        {% for hashtag in hashtags %}
+                            <span class="hashtag">#{{ hashtag.nombre }}</span>
+                        {% endfor %}
+                    </div>
+                {% endif %}
             </div>
 
             <div class="cuerpo_noticia">
