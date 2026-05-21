@@ -62,7 +62,7 @@ cerrarForm.addEventListener('click', () => {
     cerrarForm.classList.remove('mostrar');
 });
 
-comentario.addEventListener('input', () => { //Añadimos un listener a la clase de los comentarios para que mientras escribes se pongan en mayuscula los pueblos
+campoComentario.addEventListener('input', () => { //Añadimos un listener a la clase de los comentarios para que mientras escribes se pongan en mayuscula los pueblos
     let contenido = campoComentario.value;
     localidades.forEach(pueblo => {
         //Esta expresión regular busca de forma aislada el nombre del pueblo, sin importar mayúsculas o minúsculas, para evitar reemplazos parciales dentro de otras palabras. Por ejemplo, si el pueblo es "Almuñécar", no se reemplazará la parte "Almu" dentro de otras palabras.
