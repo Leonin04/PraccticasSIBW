@@ -383,6 +383,13 @@ aside {
     font-size: 0.8em;
 }
 
+.aviso_login {
+    font-size: 0.85em;
+    color: #888;
+    text-align: center;
+    margin-top: 10px;
+}
+
 .iconos_gestor {
     display: flex;
     gap: 8px;

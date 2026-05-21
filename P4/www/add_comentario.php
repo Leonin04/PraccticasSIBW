@@ -1,9 +1,15 @@
 <?php
 
+require_once 'sesion.php';
 require_once 'database.php';
 require_once 'models/ComentarioModel.php';
 
 header('Content-Type: application/json');
+
+if (!estaLogueado()) {
+    echo json_encode(['success' => false, 'error' => 'Debes iniciar sesión para comentar.']);
+    exit;
+}
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     echo json_encode(['success' => false, 'error' => 'Método no permitido.']);

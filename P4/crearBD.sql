@@ -135,7 +135,7 @@ INSERT INTO noticia_hashtag (id_noticia, id_hashtag) VALUES
 (6, 6), (6, 7),
 (5, 8), (8, 9);
 
--- 6. Insertar usuarios de prueba (contraseñas: moderador1/moderador2 → Moder1234 | superusuario → Super1234)
+-- 6. Insertar usuarios de prueba (contraseñas: moderador/gestor → Moder1234 | superusuario → Super1234)
 INSERT INTO usuarios (nombre, usuario, email, contrasena, tipo) VALUES
 ('Ana Moderadora', 'moderador', 'ana@molvizar.es', '$2y$10$NOSJpDWXgrs/Xuvj6dDfSeqT73hnh/JWWvIh4JSnJ2Ffl4zwBolVu', 2),
 ('Luis Gestor', 'gestor', 'luis@molvizar.es', '$2y$10$NOSJpDWXgrs/Xuvj6dDfSeqT73hnh/JWWvIh4JSnJ2Ffl4zwBolVu', 3),

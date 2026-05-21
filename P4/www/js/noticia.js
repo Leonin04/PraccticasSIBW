@@ -7,8 +7,7 @@ const seccion = document.querySelector('.seccion_comentarios');
 const addComment = document.querySelector('.añadir_comentario');
 const formulario = document.querySelector('.form_comentarios');
 const cerrarForm = document.querySelector('.cerrar_form');
-const submitForm = document.querySelector('.submit');
-const campoComentario = formulario.querySelector('textarea[name="comentario"]');
+const campoComentario = formulario ? formulario.querySelector('textarea[name="comentario"]') : null;
 
 let dcomentarios = menu.getAttribute('data-comentarios');
 let comentarios = JSON.parse(dcomentarios);
@@ -82,29 +81,28 @@ caja.addEventListener('mouseleave', () => {
     boton.style.right = '0px';
 });
 
-addComment.addEventListener('click', () => { //Al hacer click en el boton de añadir comentario, se muestra el formulario para añadir un nuevo comentario y el boton para cerrar el formulario
-    formulario.classList.add('mostrar');
-    cerrarForm.classList.add('mostrar');
-});
-
-cerrarForm.addEventListener('click', () => {
-    formulario.classList.remove('mostrar');
-    cerrarForm.classList.remove('mostrar');
-});
-
-campoComentario.addEventListener('input', () => { //Añadimos un listener a la clase de los comentarios para que mientras escribes se pongan en mayuscula los pueblos
-    let contenido = campoComentario.value;
-    localidades.forEach(pueblo => {
-        //Esta expresión regular busca de forma aislada el nombre del pueblo, sin importar mayúsculas o minúsculas, para evitar reemplazos parciales dentro de otras palabras. Por ejemplo, si el pueblo es "Almuñécar", no se reemplazará la parte "Almu" dentro de otras palabras.
-        //La g de "gi" indica que se reemplazan todas las apariciones, y la i que se ignoran mayusculas o minúsculas.
-        const regex = new RegExp(`\\b${pueblo}\\b`, 'gi');
-
-        contenido = contenido.replace(regex, pueblo.toUpperCase());
+if (addComment) {
+    addComment.addEventListener('click', () => {
+        formulario.classList.add('mostrar');
+        cerrarForm.classList.add('mostrar');
     });
-    campoComentario.value = contenido;
-});
 
-formulario.addEventListener('submit', (e) => {
+    cerrarForm.addEventListener('click', () => {
+        formulario.classList.remove('mostrar');
+        cerrarForm.classList.remove('mostrar');
+    });
+
+    campoComentario.addEventListener('input', () => {
+        let contenido = campoComentario.value;
+        localidades.forEach(pueblo => {
+            const regex = new RegExp(`\\b${pueblo}\\b`, 'gi');
+            contenido = contenido.replace(regex, pueblo.toUpperCase());
+        });
+        campoComentario.value = contenido;
+    });
+}
+
+if (formulario) formulario.addEventListener('submit', (e) => {
     e.preventDefault();
     // Expresión regular para validar el formato del correo electrónico. El correo debe comenzar por un numero de caracteres alfanuméricos, seguidos de un @, otro número de caracteres alfanuméricos y finalmente una . seguido de entre 2 y 10 caracteres.
     const regexEmail = /^\w+@\w+(\.\w{2,10})+$/;
