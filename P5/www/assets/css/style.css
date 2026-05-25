@@ -183,3 +183,50 @@ footer {
 .copyright p {
     font-size: small;
 }
+
+.buscador_portada {
+    grid-column: 1 / -1;
+    position: relative;
+    margin-bottom: 10px;
+}
+
+.buscador_portada input {
+    width: 100%;
+    padding: 10px 20px;
+    font-size: 1rem;
+    border: 2px solid #86C754;
+    border-radius: 25px;
+    outline: none;
+}
+
+.desplegable_busqueda {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    z-index: 100;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.desplegable_busqueda a {
+    display: block;
+    padding: 10px 15px;
+    color: #333;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.desplegable_busqueda a:hover {
+    background-color: #f5f9f0;
+    color: #2d6a3f;
+}
+
+.desplegable_busqueda .sin_resultados {
+    padding: 10px 15px;
+    color: #999;
+}

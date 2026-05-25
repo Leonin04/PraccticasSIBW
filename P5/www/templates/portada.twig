@@ -5,14 +5,22 @@
 {% endblock %}
 
 {% block contenido %}
+    <div class="buscador_portada">
+        <input type="text" id="buscador_input" placeholder="Buscar noticias..." autocomplete="off">
+        <div id="desplegable" class="desplegable_busqueda"></div>
+    </div>
+
     {% for noticia in noticias %}
         <article class="noticia">
             <h2 class="titulo noticia">{{ noticia.titulo }}</h2>
-            <img src="{{ noticia.foto_portada }}" alt="{{ noticia.titulo }}">           
+            <img src="{{ noticia.foto_portada }}" alt="{{ noticia.titulo }}">
             <a class="boton_leer" href="noticia.php?id={{ noticia.id }}">Leer más</a>
         </article>
     {% else %}
-        {# Si entra aquí, es que el array 'noticias' está vacío #}
         <p>No se han encontrado noticias en la base de datos.</p>
     {% endfor %}
+{% endblock %}
+
+{% block js %}
+    <script src="js/buscadorPortada.js"></script>
 {% endblock %}

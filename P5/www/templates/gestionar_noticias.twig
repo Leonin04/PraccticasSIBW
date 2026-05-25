@@ -9,35 +9,35 @@
         <h2>Gestión de noticias</h2>
         <a href="crear_noticia.php" class="btn_accion btn_editar">+ Nueva noticia</a>
 
-        <form method="GET" class="form_busqueda">
-            <input type="text" name="q_titulo" value="{{ q_titulo }}" placeholder="Buscar por título...">
-            <input type="text" name="q_descripcion" value="{{ q_descripcion }}" placeholder="Buscar por descripción...">
-            <button type="submit">Buscar</button>
-            {% if q_titulo or q_descripcion %}
-                <a href="gestionar_noticias.php" style="color:#c0392b; font-size:0.9em;">Limpiar</a>
-            {% endif %}
-        </form>
+        <div class="form_busqueda">
+            <input type="text" id="q_titulo" placeholder="Buscar por título...">
+            <input type="text" id="q_descripcion" placeholder="Buscar por descripción...">
+        </div>
 
-        {% if noticias is empty %}
-            <p>No se encontraron noticias.</p>
-        {% else %}
-            <table class="tabla_admin">
-                <thead>
-                    <tr>
-                        <th>Título</th>
-                        <th>Fecha</th>
-                        <th>Tipo</th>
-                        <th>Lugar</th>
-                        <th>Acciones</th>
-                    </tr>
-                </thead>
-                <tbody>
+        <table class="tabla_admin">
+            <thead>
+                <tr>
+                    <th>Título</th>
+                    <th>Fecha</th>
+                    <th>Tipo</th>
+                    <th>Lugar</th>
+                    <th>Publicado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody id="tabla_noticias_body">
+                {% if noticias is empty %}
+                    <tr><td colspan="6" style="text-align:center">No se encontraron noticias.</td></tr>
+                {% else %}
                     {% for n in noticias %}
                         <tr>
                             <td><a href="noticia.php?id={{ n.id }}" style="color:#2d6a3f;">{{ n.titulo }}</a></td>
                             <td>{{ n.fecha|date('d/m/Y') }}</td>
                             <td>{{ n.tipo }}</td>
                             <td>{{ n.nombre_lugar }}</td>
+                            <td style="text-align:center">
+                                <input type="checkbox" class="check_publicado" data-id="{{ n.id }}" {{ n.publicado ? 'checked' : '' }}>
+                            </td>
                             <td class="acciones">
                                 <a href="editar_noticia.php?id={{ n.id }}" class="btn_accion btn_editar">Editar</a>
                                 <form method="POST" action="delete_noticia.php" onsubmit="return confirm('¿Borrar esta noticia y todos sus datos?');">
@@ -47,8 +47,12 @@
                             </td>
                         </tr>
                     {% endfor %}
-                </tbody>
-            </table>
-        {% endif %}
+                {% endif %}
+            </tbody>
+        </table>
     </div>
+{% endblock %}
+
+{% block js %}
+    <script src="js/gestionarNoticias.js"></script>
 {% endblock %}
