@@ -1,0 +1,58 @@
+{% extends 'padre.twig' %}
+
+{% block css %}
+    <link rel="stylesheet" href="./assets/css/style_admin.css">
+{% endblock %}
+
+{% block contenido %}
+    <div class="admin_wrapper">
+        <h2>Gestión de comentarios</h2>
+
+        <form method="GET" class="form_busqueda">
+            <input type="text" name="q" value="{{ busqueda }}" placeholder="Buscar por autor o texto...">
+            <button type="submit">Buscar</button>
+            {% if busqueda %}
+                <a href="gestionar_comentarios.php">Limpiar</a>
+            {% endif %}
+        </form>
+
+        {% if comentarios is empty %}
+            <p>No se encontraron comentarios.</p>
+        {% else %}
+            <table class="tabla_admin">
+                <thead>
+                    <tr>
+                        <th>Noticia</th>
+                        <th>Autor</th>
+                        <th>Texto</th>
+                        <th>Fecha</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for c in comentarios %}
+                        <tr>
+                            <td>{{ c.titulo_noticia }}</td>
+                            <td>{{ c.nombre }}</td>
+                            <td>
+                                {{ c.texto|slice(0, 80) }}{% if c.texto|length > 80 %}…{% endif %}
+                                {% if c.editado %}
+                                    <em class="editado_tag"> (editado)</em>
+                                {% endif %}
+                            </td>
+                            <td>{{ c.fecha }}</td>
+                            <td class="acciones">
+                                <a href="editar_comentario.php?id={{ c.id }}" class="btn_accion btn_editar">Editar</a>
+                                <form method="POST" action="delete_comentario.php" onsubmit="return confirm('¿Borrar este comentario?');">
+                                    <input type="hidden" name="id" value="{{ c.id }}">
+                                    <input type="hidden" name="desde_listado" value="1">
+                                    <button type="submit" class="btn_accion btn_eliminar_small">Borrar</button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% endif %}
+    </div>
+{% endblock %}

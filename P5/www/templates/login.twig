@@ -1,0 +1,31 @@
+{% extends 'padre.twig' %}
+
+{% block css %}
+    <link rel="stylesheet" href="./assets/css/style_auth.css">
+{% endblock %}
+
+{% block contenido %}
+    <div class="form_auth">
+        <h2>Iniciar sesión</h2>
+
+        {% if success %}
+            <p class="exito">{{ success }}</p>
+        {% endif %}
+
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+
+        <form method="POST">
+            <label for="usuario">Usuario:</label>
+            <input type="text" id="usuario" name="usuario" required>
+
+            <label for="contrasena">Contraseña:</label>
+            <input type="password" id="contrasena" name="contrasena" required>
+
+            <button type="submit">Entrar</button>
+        </form>
+
+        <p>¿No tienes cuenta? <a href="registro.php">Regístrate</a></p>
+    </div>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends 'padre.twig' %}
+
+{% block css %}
+    <link rel="stylesheet" href="./assets/css/style_auth.css">
+{% endblock %}
+
+{% block contenido %}
+    <div class="form_auth">
+        <h2>Editar comentario</h2>
+
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+
+        <p><strong>Autor:</strong> {{ comentario.nombre }}</p>
+        <p><strong>Noticia ID:</strong> {{ comentario.id_noticia }}</p>
+
+        <form method="POST">
+            <label for="texto">Texto:</label>
+            <textarea id="texto" name="texto" rows="5" required>{{ comentario.texto }}</textarea>
+
+            <button type="submit">Guardar</button>
+        </form>
+
+        <p><a href="gestionar_comentarios.php">Volver al listado</a></p>
+    </div>
+{% endblock %}

@@ -1,0 +1,14 @@
+<aside>
+    <button class="accion"> Boton 1 </button>
+    <button class="accion"> Boton 2 </button>
+    <button class="accion"> Boton 3 </button>
+    {% if sesion_usuario and (sesion_usuario.tipo == 2 or sesion_usuario.tipo == 4) %}
+        <a href="gestionar_comentarios.php" class="accion">Gestionar comentarios</a>
+    {% endif %}
+    {% if sesion_usuario and (sesion_usuario.tipo == 3 or sesion_usuario.tipo == 4) %}
+        <a href="gestionar_noticias.php" class="accion">Gestionar noticias</a>
+    {% endif %}
+    {% if sesion_usuario and sesion_usuario.tipo == 4 %}
+        <a href="gestionar_usuarios.php" class="accion">Gestionar usuarios</a>
+    {% endif %}
+</aside>
